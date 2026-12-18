@@ -40,3 +40,37 @@ Pattern creator based on the concept of tessellations.
     - Clear Button: clears both grids.
     - Download Button: downloads the Tessellation grid as a .png file.
     - Reset Button: resets the orientation of all boxes in the Tessellation grid to their original positions.     
+
+SOUPFELD
+
+Seinfeld-themed random soup generator. Pick your modes, get a soup named after a Seinfeld character, and have an LLM write a recipe for it.
+
+    Instructions:
+
+    - Seafood / Veggie: swap the meat for seafood or a vegetarian protein (only one can be on at a time).
+    - Bizarro: up to three ingredients from every category, on a checkered background.
+    - Make me a soup: generates a new soup.
+    - Get the recipe: asks the server for a recipe for the current soup.
+    - Copy / Download: copy the recipe, or save it as a .txt file.
+    - Theme music: turns the theme on or off while the recipe cooks.
+
+    Setup:
+
+    - Copy personalpage/.env.example to personalpage/.env.local and set OPENAI_API_KEY (and OPENAI_MODEL to override the default).
+    - On Vercel, add the same variables under Project Settings > Environment Variables. Never use a NEXT_PUBLIC_ prefix for the key.
+    - Set a monthly budget on the OpenAI project. The in-app rate limits live in memory per server instance, so they slow abuse but don't guarantee a spending cap.
+
+    How the key is protected (app/api/recipe):
+
+    - The browser only ever calls /api/recipe; the key is read on the server and never sent to the client.
+    - Requests from other sites are rejected (Origin / Sec-Fetch-Site checks).
+    - Rate limits: 4 per minute and 25 per day per visitor, 400 per day overall.
+    - Only soups the generator could have produced are accepted, so the endpoint can't be used as a general-purpose chatbot or prompt-injected.
+    - Body size, content type, and upstream timeout are all bounded, and errors never echo upstream details.
+
+
+TESTS
+
+    cd personalpage
+    npm test               # run the suite
+    npm run test:coverage  # run with coverage; fails under 90% statements, branches, functions, or lines

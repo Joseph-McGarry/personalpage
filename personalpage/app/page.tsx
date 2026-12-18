@@ -3,8 +3,6 @@ import Image from "next/image";
 import Script from "next/script";
 import Projects from "./projects/projects";
 import AboutClient from "./clients/AboutClient";
-import ShuffleClient from "./clients/ShuffleClient";
-import LinksClient from "./clients/LinksClient";
 import NavBar from "./components/NavBar";
 import SkillsPills from "./components/SkillsPills";
 import RibbonWander from "./components/RibbonWander";
@@ -169,12 +167,6 @@ export default function Home() {
                                 bg-[radial-gradient(ellipse_at_center,transparent_35%,black_100%)]"
                     />
 
-                    {/* Grain */}
-                    <div
-                      className="pointer-events-none absolute inset-0 opacity-15 mix-blend-overlay
-                                [background-image:url('/noise.png')] bg-repeat"
-                    />
-
                     {/* Neon edge ring */}
                     <div className="pointer-events-none absolute inset-0 ring-1 ring-accent/15 rounded-2xl" />
                   </div>
@@ -205,7 +197,6 @@ export default function Home() {
               </span>
             </h2>
             <div className="mt-4">
-              {/* <ShuffleClient /> */}
               <SkillsPills />
             </div>
           </div>

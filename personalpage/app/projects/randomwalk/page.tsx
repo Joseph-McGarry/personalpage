@@ -106,7 +106,10 @@ const RandomWalkPage: React.FC = () => {
           <h3 className="text-sm md:text-md lg:text-lg mb-2 text-center">Shape</h3>
           <div className="flex flex-row space-x-2">
             {/* Circle */}
-            <div
+            <button
+              type="button"
+              aria-label="Circle"
+              aria-pressed={shape === 'circle'}
               onClick={() => setShape('circle')}
               className={`w-6 h-6 rounded-full cursor-pointer ${
                 shape === 'circle' ? selectedColor : unselectedColor
@@ -118,10 +121,13 @@ const RandomWalkPage: React.FC = () => {
                     ? 'drop-shadow(0 0 4px rgb(255, 255, 255)) drop-shadow(0 0 1px rgb(255, 255, 255))'
                     : 'none',
               }}
-            ></div>
+            />
   
             {/* Square */}
-            <div
+            <button
+              type="button"
+              aria-label="Square"
+              aria-pressed={shape === 'square'}
               onClick={() => setShape('square')}
               className={`w-6 h-6 cursor-pointer ${
                 shape === 'square' ? selectedColor : unselectedColor
@@ -133,10 +139,13 @@ const RandomWalkPage: React.FC = () => {
                     ? 'drop-shadow(0 0 4px rgb(255, 255, 255)) drop-shadow(0 0 1px rgb(255, 255, 255))'
                     : 'none',
               }}
-            ></div>
+            />
   
             {/* Rectangle */}
-            <div
+            <button
+              type="button"
+              aria-label="Rectangle"
+              aria-pressed={shape === 'rectangle'}
               onClick={() => setShape('rectangle')}
               className={`w-8 h-6 cursor-pointer ${
                 shape === 'rectangle' ? selectedColor : unselectedColor
@@ -148,10 +157,13 @@ const RandomWalkPage: React.FC = () => {
                     ? 'drop-shadow(0 0 4px rgb(255, 255, 255)) drop-shadow(0 0 1px rgb(255, 255, 255))'
                     : 'none',
               }}
-            ></div>
+            />
 
             {/* Triangle */}
-            <div
+            <button
+              type="button"
+              aria-label="Triangle"
+              aria-pressed={shape === 'triangle'}
               onClick={() => setShape('triangle')}
               className="cursor-pointer flex items-center justify-center"
               style={{
@@ -166,7 +178,7 @@ const RandomWalkPage: React.FC = () => {
                     ? 'drop-shadow(0 0 4px rgb(255, 255, 255)) drop-shadow(0 0 1px rgb(255, 255, 255))'
                     : 'none',
               }}
-            ></div>
+            />
           </div>
         </div>
   
@@ -245,8 +257,8 @@ const RandomWalkPage: React.FC = () => {
           <div className="flex flex-row items-center space-x-2">
             <label className="flex items-center text-xs">
               <input
-                id="random-selector"
                 type="radio"
+                name="fullness"
                 value="filled"
                 checked={fullness === 'filled'}
                 onChange={() => setFullness('filled')}
@@ -256,8 +268,8 @@ const RandomWalkPage: React.FC = () => {
             </label>
             <label className="flex items-center text-xs">
               <input
-                id="random-selector"
                 type="radio"
+                name="fullness"
                 value="outlined"
                 checked={fullness === 'outlined'}
                 onChange={() => setFullness('outlined')}
@@ -274,8 +286,8 @@ const RandomWalkPage: React.FC = () => {
           <div className="flex flex-row items-center space-x-2">
             <label className="flex items-center text-xs">
               <input
-                id="random-selector"
                 type="radio"
+                name="angle"
                 value="right-angles"
                 checked={angleMode === 'right-angles'}
                 onChange={() => setAngleMode('right-angles')}
@@ -285,8 +297,8 @@ const RandomWalkPage: React.FC = () => {
             </label>
             <label className="flex items-center text-xs">
               <input
-                id="random-selector"
                 type="radio"
+                name="angle"
                 value="random"
                 checked={angleMode === 'random'}
                 onChange={() => setAngleMode('random')}

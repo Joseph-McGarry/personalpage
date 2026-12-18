@@ -580,24 +580,21 @@ const Tessellator: React.FC = () => {
 
         <div className="text-center mt-4">
           <button
-            className="cursor-default rounded"
-            id="tess-button"
+            className="tess-button cursor-default rounded"
             onClick={handleClear}
           >
             Clear
           </button>
 
           <button
-            className="cursor-default rounded"
-            id="tess-button"
+            className="tess-button cursor-default rounded"
             onClick={handleDownload}
           >
             Download
           </button>
 
           <button
-            className="cursor-default rounded"
-            id="tess-button"
+            className="tess-button cursor-default rounded"
             onClick={handleResetRotations}
           >
             Reset
