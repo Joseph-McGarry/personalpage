@@ -87,7 +87,7 @@
     background-color: black;
 }
 
-.tessellator-container #tess-button {
+.tessellator-container .tess-button {
     margin: 10px;
     padding: 10px 20px;
     border: 2px solid #33FF33;
@@ -97,7 +97,7 @@
     cursor: pointer;
 }
 
-.tessellator-container #tess-button:hover {
+.tessellator-container .tess-button:hover {
     background-color: #004400;
 }
 

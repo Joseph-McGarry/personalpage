@@ -1,72 +1,45 @@
-// ToggleButtons.tsx
-
-import React, { useState } from 'react';
-import './styles/toggle.css';  // Link to your CSS file
-
-interface Modes {
-  seafoodMode: boolean;
-  veggieMode: boolean;
-  bizarroMode: boolean;
-}
+import React from 'react';
+import type { Modes } from './soupGen';
 
 interface ToggleButtonsProps {
-  setModes: React.Dispatch<React.SetStateAction<Modes>>;
+  modes: Modes;
+  onChange: (modes: Modes) => void;
 }
 
-const ToggleButtons: React.FC<ToggleButtonsProps> = ({ setModes }) => {
-  const [seafoodMode, setSeafoodMode] = useState<boolean>(false);
-  const [veggieMode, setVeggieMode] = useState<boolean>(false);
-  const [bizarroMode, setBizarroMode] = useState<boolean>(false);
+const SWITCHES: { key: keyof Modes; label: string; hint: string }[] = [
+  { key: 'seafoodMode', label: 'Seafood', hint: 'Swap the meat for something from the sea' },
+  { key: 'veggieMode', label: 'Veggie', hint: 'Tofu, tempeh, or seitan instead of meat' },
+  { key: 'bizarroMode', label: 'Bizarro', hint: 'Up to three of everything. Everything is opposite.' },
+];
 
-  // Toggle Handlers
-  const toggleSeafoodMode = () => {
-    const newSeafoodMode = !seafoodMode;
-    setSeafoodMode(newSeafoodMode);
-    setModes((prevModes) => ({ ...prevModes, seafoodMode: newSeafoodMode }));
-  };
-
-  const toggleVeggieMode = () => {
-    const newVeggieMode = !veggieMode;
-    setVeggieMode(newVeggieMode);
-    setModes((prevModes) => ({ ...prevModes, veggieMode: newVeggieMode }));
-  };
-
-  const toggleBizarroMode = () => {
-    const newBizarroMode = !bizarroMode;
-    setBizarroMode(newBizarroMode);
-    setModes((prevModes) => ({ ...prevModes, bizarroMode: newBizarroMode }));
-  };
-
-  return (
-    <div className="toggle-container">
-      {/* Seafood Mode Toggle */}
-      <div className="toggle-wrapper">
-        <div onClick={toggleSeafoodMode} className={`toggle ${seafoodMode ? 'toggled' : ''}`}>
-          <div className="thumb"></div>
-        </div>
-        <span className="toggle-text">Seafood Mode</span>
-        <span className="toggle-text">{seafoodMode ? 'ON' : 'OFF'}</span>
-      </div>
-
-      {/* Veggie Mode Toggle */}
-      <div className="toggle-wrapper">
-        <div onClick={toggleVeggieMode} className={`toggle ${veggieMode ? 'toggled' : ''}`}>
-          <div className="thumb"></div>
-        </div>
-        <span className="toggle-text">Veggie Mode</span>
-        <span className="toggle-text">{veggieMode ? 'ON' : 'OFF'}</span>
-      </div>
-
-      {/* Bizarro Mode Toggle */}
-      <div className="toggle-wrapper">
-        <div onClick={toggleBizarroMode} className={`toggle ${bizarroMode ? 'toggled' : ''}`}>
-          <div className="thumb"></div>
-        </div>
-        <span className="toggle-text">Bizarro Mode</span>
-        <span className="toggle-text">{bizarroMode ? 'ON' : 'OFF'}</span>
-      </div>
-    </div>
-  );
+// Seafood and veggie can't both be on: turning one on turns the other off.
+export const nextModes = (modes: Modes, key: keyof Modes): Modes => {
+  const next = { ...modes, [key]: !modes[key] };
+  if (key === 'seafoodMode' && next.seafoodMode) next.veggieMode = false;
+  if (key === 'veggieMode' && next.veggieMode) next.seafoodMode = false;
+  return next;
 };
+
+const ToggleButtons: React.FC<ToggleButtonsProps> = ({ modes, onChange }) => (
+  <fieldset className="sf-switches">
+    <legend className="sf-visually-hidden">Soup modes</legend>
+    {SWITCHES.map(({ key, label, hint }) => (
+      <button
+        key={key}
+        type="button"
+        role="switch"
+        aria-checked={modes[key]}
+        title={hint}
+        className="sf-switch"
+        onClick={() => onChange(nextModes(modes, key))}
+      >
+        <span className="sf-switch-track" aria-hidden="true">
+          <span className="sf-switch-thumb" />
+        </span>
+        <span className="sf-switch-label">{label}</span>
+      </button>
+    ))}
+  </fieldset>
+);
 
 export default ToggleButtons;
