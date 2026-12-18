@@ -88,7 +88,9 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Soupfeld */}
+        {/* Soupfeld: hidden until the OpenAI account has credits and the model is confirmed.
+            Remove this comment wrapper to show the card again. */}
+        {/*
         <div className="rounded-2xl border border-white/10 bg-card/50 backdrop-blur overflow-hidden
              hover:border-accent/50 hover:shadow-[0_12px_40px_rgba(0,0,0,0.35)]
              transition">
@@ -110,7 +112,6 @@ export default function Projects() {
                 ))}
               </div>
 
-              {/* Image — mobile only, sits between pills and buttons */}
               <div className="relative w-full h-40 mt-4 md:hidden rounded-xl overflow-hidden border border-white/10">
                 <Image
                   src="/soup2.png"
@@ -145,7 +146,6 @@ export default function Projects() {
               </div>
             </div>
 
-            {/* Image — desktop only, sits on the side */}
             <div className="relative hidden md:block md:w-40 md:h-28 md:shrink-0 rounded-xl overflow-hidden border border-white/10">
               <Image
                 src="/soup2.png"
@@ -159,6 +159,7 @@ export default function Projects() {
             </div>
           </div>
         </div>
+        */}
 
         {/* Tessellator */}
         <div className="rounded-2xl border border-white/10 bg-card/50 backdrop-blur overflow-hidden

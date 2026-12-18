@@ -21,7 +21,7 @@ describe('Home page', () => {
       expect(document.getElementById(id)).not.toBeNull();
     }
     expect(screen.getByText('About text')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Soupfeld' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Tessellator' })).toBeInTheDocument();
     expect(screen.getByText(new RegExp(`© ${new Date().getFullYear()} Joseph McGarry`))).toBeInTheDocument();
   });
 

@@ -5,17 +5,22 @@ import Projects from './projects';
 const card = (title: string) => screen.getByRole('heading', { level: 3, name: title }).closest('div.rounded-2xl') as HTMLElement;
 
 describe('<Projects />', () => {
-  it('shows every featured project, including Soupfeld', () => {
+  it('shows every featured project', () => {
     render(<Projects />);
     expect(screen.getByRole('heading', { level: 2, name: 'Featured Projects' })).toBeInTheDocument();
-    for (const title of ['Abstractify', 'Soupfeld', 'Tessellator']) {
+    for (const title of ['Abstractify', 'Tessellator']) {
       expect(screen.getByRole('heading', { level: 3, name: title })).toBeInTheDocument();
     }
   });
 
+  it('keeps the Soupfeld card hidden for now', () => {
+    render(<Projects />);
+    expect(screen.queryByRole('heading', { level: 3, name: 'Soupfeld' })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/projects/soupfeld"]')).toBeNull();
+  });
+
   it.each([
     ['Abstractify', '/projects/randomwalk', 'randomwalk'],
-    ['Soupfeld', '/projects/soupfeld', 'soupfeld'],
     ['Tessellator', '/projects/tessellations', 'tessellations'],
   ])('links %s to its live page and its source', (title, live, folder) => {
     render(<Projects />);
@@ -33,7 +38,7 @@ describe('<Projects />', () => {
 
   it('gives each card a described preview image', () => {
     render(<Projects />);
-    for (const title of ['Abstractify', 'Soupfeld', 'Tessellator']) {
+    for (const title of ['Abstractify', 'Tessellator']) {
       expect(screen.getAllByAltText(`${title} preview`).length).toBeGreaterThan(0);
     }
   });
